@@ -1,0 +1,9 @@
+# 1. Création du réseau
+docker network create --driver bridge hadoop
+
+# 2. Lancement du Master
+docker run -itd -v C:\hadoop_project:/shared_volume --net hadoop -p 9870:9870 -p 8088:8088 -p 7077:7077 -p 19888:19888 -p 8080:8080 -p 9000:9000 --name hadoop-master --hostname hadoop-master yassern1/hadoop-spark-jupyter:1.0.3
+
+# 3. Lancement des Slaves
+docker run -itd -p 8040:8042 --net hadoop --name hadoop-slave1 --hostname hadoop-slave1 yassern1/hadoop-spark-jupyter:1.0.3
+docker run -itd -p 8041:8042 --net hadoop --name hadoop-slave2 --hostname hadoop-slave2 yassern1/hadoop-spark-jupyter:1.0.3

@@ -1,0 +1,19 @@
+    1  ./start-hadoop.sh
+    2  jps
+    3  hdfs dfs -mkdir input
+    4  hdfs dfs -put /shared_volume/purchases.txt input/
+    5  hdfs dfs -mkdir -p /user/root/input
+    6  hdfs dfs -put /shared_volume/purchases.txt input/
+    7  hdfs dfs -ls input
+    8  hdfs dfs -cat input/purchases.txt
+    9  hdfs dfs -tail input/purchases.txt
+   10  hdfs dfs -rm input/purchases.txt
+   11  hdfs dfs -copyFromLocal /shared_volume/purchases.txt input/
+   12  hdfs dfs -chmod 777 input/purchases.txt
+   13  hdfs dfs -mv input/purchases.txt purchases.txt
+   14  hdfs dfs -cp purchases.txt input/purchases_backup.txt
+   15  hdfs dfs -get input/purchases_backup.txt /shared_volume/achat_export.txt
+   16  hdfs dfs -mkdir web_input
+   17  hdfs dfs -put /shared_volume/alice.txt web_input/
+   18  hdfs dfs -ls web_input
+   19  history > /shared_volume/commandes_hdfs.txt
